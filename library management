@@ -1,0 +1,103 @@
+
+# LIBRARY MANAGEMENT SYSTEM
+# Using Classes, Inheritance and Exceptions
+
+# Parent Class
+class Library:
+
+    def __init__(self, library_name):
+        self.library_name = library_name
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+        print("Book added successfully!")
+
+    def display_books(self):
+        print("\nAvailable Books:")
+        
+        if not self.books:
+            print("No books available.")
+        else:
+            for book in self.books:
+                print(book)
+
+
+# Child Class (Inheritance)
+class Student(Library):
+
+    def __init__(self, library_name, student_name):
+        super().__init__(library_name)
+        self.student_name = student_name
+        self.borrowed_books = []
+
+    def borrow_book(self, book):
+
+        try:
+            if book not in self.books:
+                raise ValueError("Book is not available!")
+
+            self.books.remove(book)
+            self.borrowed_books.append(book)
+
+            print("Book borrowed successfully!")
+
+        except ValueError as e:
+            print("Error:", e)
+
+    def return_book(self, book):
+
+        try:
+            if book not in self.borrowed_books:
+                raise ValueError("You have not borrowed this book!")
+
+            self.borrowed_books.remove(book)
+            self.books.append(book)
+
+            print("Book returned successfully!")
+
+        except ValueError as e:
+            print("Error:", e)
+
+
+# Main Program
+library = Student("City Library", "Arun")
+
+# Adding default books
+library.add_book("Python Programming")
+library.add_book("Machine Learning")
+library.add_book("Data Science")
+library.add_book("Artificial Intelligence")
+library.add_book("Web Development")
+while True:
+
+    print("\n===== LIBRARY MANAGEMENT SYSTEM =====")
+    print("1. Add Book")
+    print("2. Display Books")
+    print("3. Borrow Book")
+    print("4. Return Book")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        book = input("Enter book name: ")
+        library.add_book(book)
+
+    elif choice == "2":
+        library.display_books()
+
+    elif choice == "3":
+        book = input("Enter book name to borrow: ")
+        library.borrow_book(book)
+
+    elif choice == "4":
+        book = input("Enter book name to return: ")
+        library.return_book(book)
+
+    elif choice == "5":
+        print("Thank you for using the Library System!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
