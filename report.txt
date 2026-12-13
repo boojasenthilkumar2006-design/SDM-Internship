@@ -1,0 +1,42 @@
+STUDENT DATA ANALYSIS REPORT
+============================
+
+Total Students: 6
+Average Marks: 67.17
+Highest Marks: 90.0
+Lowest Marks: 0
+Passed Students: 5
+Failed Students: 1
+
+CLEANED STUDENT DATA
+====================
+
+Name: Arun
+Age: 20
+Marks: 85.0
+City: Madurai
+
+Name: Priya
+Age: 21
+Marks: 90.0
+City: Chennai
+
+Name: Kumar
+Age: 19
+Marks: 75.0
+City: Trichy
+
+Name: Divya
+Age: 0
+Marks: 88.0
+City: Coimbatore
+
+Name: Rahul
+Age: 22
+Marks: 0
+City: Madurai
+
+Name: Unknown
+Age: 20
+Marks: 65.0
+City: Chennai
